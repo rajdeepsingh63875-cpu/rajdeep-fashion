@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rajdeep Fashion | Premium Fashion Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f7f8fc;
+    color:#172033;
+}
+
+/* NAVBAR */
+nav{
+    background:#071a33;
+    color:white;
+    padding:15px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#d4a72c;
+}
+
+.nav-btn{
+    background:#d4a72c;
+    color:#071a33;
+    padding:9px 15px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* HERO */
+.hero{
+    min-height:480px;
+    padding:70px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:linear-gradient(135deg,#071a33,#1769aa);
+    color:white;
+}
+
+.hero-text{
+    max-width:560px;
+}
+
+.small-title{
+    color:#d4a72c;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:48px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:#e5edf7;
+    font-size:18px;
+    line-height:1.6;
+    margin-bottom:28px;
+}
+
+.hero-btn{
+    display:inline-block;
+    background:#d4a72c;
+    color:#071a33;
+    padding:15px 25px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.hero-icon{
+    font-size:150px;
+    padding:30px;
+}
+
+/* SECTION */
+section{
+    padding:55px 6%;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.section-heading h2{
+    font-size:32px;
+    color:#071a33;
+}
+
+.section-heading p{
+    color:#777;
+    margin-top:8px;
+}
+
+/* SEARCH */
+.search{
+    max-width:600px;
+    margin:0 auto 35px;
+}
+
+.search input{
+    width:100%;
+    padding:15px 20px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    font-size:16px;
+    outline:none;
+}
+
+/* CATEGORIES */
+.categories{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:35px;
+}
+
+.category{
+    border:none;
+    padding:11px 18px;
+    border-radius:25px;
+    background:white;
+    color:#071a33;
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+    cursor:pointer;
+}
+
+.category.active{
+    background:#071a33;
+    color:white;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.product{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(7,26,51,.10);
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-6px);
+}
+
+.product-img{
+    height:220px;
+    background:linear-gradient(135deg,#eef4fa,#dfe9f4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:95px;
+}
+
+.product-info{
+    padding:22px;
+}
+
+.badge{
+    display:inline-block;
+    background:#fff3d0;
+    color:#9a6b00;
+    padding:5px 9px;
+    border-radius:5px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.product h3{
+    margin:12px 0 8px;
+    font-size:21px;
+}
+
+.product p{
+    color:#777;
+    font-size:14px;
+}
+
+.price{
+    color:#c18c18;
+    font-size:23px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.order{
+    display:block;
+    text-align:center;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    padding:13px;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+/* OFFER */
+.offer{
+    background:linear-gradient(135deg,#071a33,#1769aa);
+    color:white;
+    border-radius:25px;
+    padding:45px 25px;
+    text-align:center;
+    max-width:1100px;
+    margin:auto;
+}
+
+.offer h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.offer p{
+    color:#e5edf7;
+    margin-bottom:20px;
+}
+
+/* WHY US */
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.feature{
+    background:white;
+    padding:28px 20px;
+    text-align:center;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.07);
+}
+
+.feature-icon{
+    font-size:40px;
+    margin-bottom:12px;
+}
+
+.feature h3{
+    margin-bottom:8px;
+}
+
+.feature p{
+    color:#777;
+    font-size:14px;
+    line-height:1.5;
+}
+
+/* REVIEWS */
+.reviews{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.review{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.07);
+}
+
+.stars{
+    color:#d4a72c;
+    margin-bottom:12px;
+}
+
+.review p{
+    color:#555;
+    line-height:1.5;
+}
+
+/* CONTACT */
+.contact{
+    background:#071a33;
+    color:white;
+    text-align:center;
+    padding:55px 20px;
+}
+
+.contact h2{
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+.contact p{
+    color:#dce7f3;
+    margin:10px;
+}
+
+.contact-buttons{
+    margin-top:25px;
+}
+
+.call,
+.whatsapp{
+    display:inline-block;
+    padding:14px 22px;
+    border-radius:9px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    margin:5px;
+}
+
+.call{
+    background:#1976d2;
+}
+
+.whatsapp{
+    background:#25D366;
+}
+
+/* FOOTER */
+footer{
+    background:#04101f;
+    color:#9ba8b7;
+    text-align:center;
+    padding:22px;
+    font-size:13px;
+}
+
+/* FLOATING WHATSAPP */
+.floating{
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:#25D366;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    text-decoration:none;
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
+    z-index:999;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+
+    .hero{
+        min-height:auto;
+        padding:55px 22px;
+        text-align:center;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero-icon{
+        display:none;
+    }
+
+    .products,
+    .features,
+    .reviews{
+        grid-template-columns:1fr;
+    }
+
+    section{
+        padding:45px 18px;
+    }
+
+    nav{
+        padding:14px 18px;
+    }
+
+    .logo{
+        font-size:19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">👕 Rajdeep <span>Fashion</span></div>
+
+    <a class="nav-btn" href="#products">
+        Shop Now
+    </a>
+</nav>
+
+
+<!-- HERO -->
+<div class="hero">
+
+    <div class="hero-text">
+
+        <div class="small-title">
+            PREMIUM LOCAL FASHION
+        </div>
+
+        <h1>
+            Style That<br>
+            Speaks For You.
+        </h1>
+
+        <p>
+            Discover trendy clothes, quality products
+            and great prices — all from your local store.
+        </p>
+
+        <a class="hero-btn" href="#products">
+            🛍️ Explore Collection
+        </a>
+
+    </div>
+
+    <div class="hero-icon">
+        👕
+    </div>
+
+</div>
+
+
+<!-- PRODUCTS -->
+<section id="products">
+
+    <div class="section-heading">
+
+        <h2>Our Collection</h2>
+
+        <p>
+            Fresh styles • Great quality • Best prices
+        </p>
+
+    </div>
+
+
+    <div class="search">
+
+        <input
+            type="text"
+            id="searchBox"
+            placeholder="🔎 Search products..."
+            onkeyup="searchProducts()"
+        >
+
+    </div>
+
+
+    <div class="categories">
+
+        <button class="category active">
+            All
+        </button>
+
+        <button class="category">
+            T-Shirts
+        </button>
+
+        <button class="category">
+            Jeans
+        </button>
+
+        <button class="category">
+            Kurtas
+        </button>
+
+    </div>
+
+
+    <div class="products" id="productList">
+
+
+        <!-- PRODUCT 1 -->
+        <div class="product">
+
+            <div class="product-img">
+                👕
+            </div>
+
+            <div class="product-info">
+
+                <span class="badge">
+                    BEST SELLER
+                </span>
+
+                <h3>Premium T-Shirt</h3>
+
+                <p>
+                    Comfortable & stylish everyday wear.
+                </p>
+
+                <div class="price">
+                    ₹499
+                </div>
+
+                <a class="order"
+                   href="https://wa.me/919696278578?text=Hello%20Rajdeep%20Fashion,%20I%20want%20to%20order%20Premium%20T-Shirt">
+
+                    💬 Order on WhatsApp
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+        <div class="product">
+
+            <div class="product-img">
+                👖
+            </div>
+
+            <div class="product-info">
+
+                <span class="badge">
+                    TRENDING
+                </span>
+
+                <h3>Stylish Jeans</h3>
+
+                <p>
+                    Modern fit with premium comfort.
+                </p>
+
+                <div class="price">
+                    ₹999
+                </div>
+
+                <a class="order"
+                   href="https://wa.me/919696278578?text=Hello%20Rajdeep%20Fashion,%20I%20want%20to%20order%20Stylish%20Jeans">
+
+                    💬 Order on WhatsApp
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 3 -->
+        <div class="product">
+
+            <div class="product-img">
+                🥻
+            </div>
+
+            <div class="product-info">
+
+                <span class="badge">
+                    NEW
+                </span>
+
+                <h3>Premium Kurta</h3>
+
+                <p>
+                    Elegant traditional style for every occasion.
+                </p>
+
+                <div class="price">
+                    ₹799
+                </div>
+
+                <a class="order"
+                   href="https://wa.me/919696278578?text=Hello%20Rajdeep%20Fashion,%20I%20want%20to%20order%20Premium%20Kurta">
+
+                    💬 Order on WhatsApp
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- OFFER -->
+<section>
+
+    <div class="offer">
+
+        <h2>✨ Special Local Store Offer</h2>
+
+        <p>
+            Visit our store today and discover
+            our latest collection.
+        </p>
+
+        <a class="hero-btn" href="#contact">
+            Contact Store
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- WHY US -->
+<section>
+
+    <div class="section-heading">
+
+        <h2>Why Choose Us?</h2>
+
+        <p>
+            Quality and service you can trust.
+        </p>
+
+    </div>
+
+
+    <div class="features">
+
+        <div class="feature">
+
+            <div class="feature-icon">⭐</div>
+
+            <h3>Quality Products</h3>
+
+            <p>
+                Carefully selected products
+                for our customers.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">💰</div>
+
+            <h3>Best Prices</h3>
+
+            <p>
+                Great fashion at
+                affordable local prices.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">🤝</div>
+
+            <h3>Trusted Service</h3>
+
+            <p>
+                Friendly service from
+                your local store.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REVIEWS -->
+<section>
+
+    <div class="section-heading">
+
+        <h2>Customer Reviews</h2>
+
+        <p>
+            What our customers say
+        </p>
+
+    </div>
+
+
+    <div class="reviews">
+
+        <div class="review">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                "Great collection and
+                reasonable prices."
+            </p>
+
+            <br>
+
+            <b>— Local Customer</b>
+
+        </div>
+
+
+        <div class="review">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                "Good quality clothes
+                and friendly service."
+            </p>
+
+            <br>
+
+            <b>— Happy Customer</b>
+
+        </div>
+
+
+        <div class="review">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                "Nice designs and
+                good shopping experience."
+            </p>
+
+            <br>
+
+            <b>— Local Customer</b>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<div class="contact" id="contact">
+
+    <h2>Visit Our Store</h2>
+
+    <p>📍 Your Local Area</p>
+
+    <p>🕐 Open: 10:00 AM – 9:00 PM</p>
+
+    <p>📞 9696278578</p>
+
+
+    <div class="contact-buttons">
+
+        <a class="call"
+           href="tel:+919696278578">
+
+            📞 Call Now
+
+        </a>
+
+
+        <a class="whatsapp"
+           href="https://wa.me/919696278578">
+
+            💬 WhatsApp
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    © 2026 Rajdeep Fashion
+    <br><br>
+    Premium Local Fashion Store
+
+</footer>
+
+
+<!-- FLOATING WHATSAPP -->
+<a class="floating"
+   href="https://wa.me/919696278578">
+
+    💬
+
+</a>
+
+
+<script>
+
+function searchProducts(){
+
+    let input =
+        document.getElementById("searchBox")
+        .value.toLowerCase();
+
+    let products =
+        document.querySelectorAll(".product");
+
+    products.forEach(function(product){
+
+        let text =
+            product.innerText.toLowerCase();
+
+        if(text.includes(input)){
+
+            product.style.display="block";
+
+        }else{
+
+            product.style.display="none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
